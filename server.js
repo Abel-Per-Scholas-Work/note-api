@@ -21,6 +21,7 @@ app.use(express.json()); // body parser
 
 // ========= Routes ======================
 app.use("/api/user", require("./routes/userRoutes"));
+app.use("/api/note", require("./routes/noteRoute"));
 
 // Use this route to setup the API documentation
 app.get("/", (req, res) => {
