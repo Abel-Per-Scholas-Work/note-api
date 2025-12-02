@@ -2,7 +2,14 @@
 
 ## Overview
 
-A minimal Express backend template implementing user authentication with email verification. Designed for rapid prototyping of auth flows using MongoDB, JWTs, and bcrypt.
+A minimal, production-minded Express backend template that implements user authentication with email verification. It provides secure user registration (verification tokens sent by email), bcrypt-hashed passwords, JWT-based login and protected routes, and a simple MongoDB/Mongoose data model. Designed for rapid prototyping and easy extension—swap the email adapter, add roles/permissions, or plug into a frontend with minimal changes.
+
+Includes:
+
+- Email verification flow (register → verify token → activate account)
+- Login issuing JWT access tokens (configurable expiry)
+- Password hashing with bcrypt and optional password-reset token support
+- Environment-driven config (MONGO_URI, JWT_SECRET)
 
 ### Key features
 
