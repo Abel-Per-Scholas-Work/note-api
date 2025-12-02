@@ -64,6 +64,17 @@ router.put("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
 	try {
 		// This needs an authorization check
+		//get to be update note
+		const getNote = await Note.findById(req.params.id);
+		if (!getNote) {
+			return res.status(400).json({ message: "Invalid ID" });
+		}
+		// check if the user field on that note matches the authenticated user’s _id.
+		if (getNote.user.toString() !== req.user._id) {
+			return res
+				.status(403)
+				.json({ message: "Not Authorize to delete this note" });
+		}
 		const note = await Note.findByIdAndDelete(req.params.id);
 		if (!note) {
 			return res.status(404).json({ message: "No note found with this id!" });
