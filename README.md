@@ -40,6 +40,6 @@ Serve as a starter backend for apps that need secure user authentication and ema
 
 - Nodemon
 
-# Generate randowm key
+# Generate random key
 
 - openssl rand -hex 32 (on the terminal)
