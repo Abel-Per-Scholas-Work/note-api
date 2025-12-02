@@ -36,6 +36,18 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
 	try {
 		// This needs an authorization check
+		//get to be update note
+		const getNote = await Note.findById(req.params.id);
+		if (!getNote) {
+			return res.status(400).json({ message: "Invalid ID" });
+		}
+		// check if the user field on that note matches the authenticated user’s _id.
+		if (getNote.user.toString() !== req.user._id) {
+			return res
+				.status(403)
+				.json({ message: "Not Authorize to update this note" });
+		}
+
 		const note = await Note.findByIdAndUpdate(req.params.id, req.body, {
 			new: true,
 		});
